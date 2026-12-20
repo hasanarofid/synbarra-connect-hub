@@ -25,7 +25,7 @@ const submit = () => {
     <GuestLayout>
         <Head title="Forgot Password" />
 
-        <div class="mb-6 text-xs font-medium text-slate-405 leading-relaxed">
+        <div class="mb-6 text-sm text-muted leading-relaxed">
             Lupa kata sandi Anda? Tidak masalah. Masukkan alamat email Anda di bawah ini, kami akan mengirimkan email berisi tautan pemulihan kata sandi baru.
         </div>
 

@@ -33,6 +33,16 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user(),
+                'can' => [
+                    'workspace' => $request->user()?->can('access workspace') ?? false,
+                    'pages' => $request->user()?->can('manage pages') ?? false,
+                    'posts' => $request->user()?->can('manage posts') ?? false,
+                    'settings' => $request->user()?->can('manage settings') ?? false,
+                ],
+            ],
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
             ],
         ];
     }

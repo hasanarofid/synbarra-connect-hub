@@ -6,6 +6,8 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import { ref } from 'vue';
+import { Eye, EyeOff, ArrowRight } from '@lucide/vue';
 
 defineProps({
     canResetPassword: {
@@ -21,6 +23,7 @@ const form = useForm({
     password: '',
     remember: false,
 });
+const showPassword = ref(false);
 
 const submit = () => {
     form.post(route('login'), {
@@ -31,13 +34,19 @@ const submit = () => {
 
 <template>
     <GuestLayout>
-        <Head title="Log in" />
+        <Head title="Masuk" />
 
-        <div v-if="status" class="mb-4 text-sm font-medium text-green-600">
+        <div>
+            <p class="mb-2 text-xs font-bold uppercase tracking-widest text-accent">Internal workspace</p>
+            <h1 class="text-3xl font-bold tracking-tight text-ink">Selamat datang</h1>
+            <p class="mt-2 text-sm leading-relaxed text-muted">Masuk dengan akun internal untuk melanjutkan ke workspace.</p>
+        </div>
+
+        <div v-if="status" role="status" class="rounded-xl bg-success/10 p-3 text-sm font-medium text-success">
             {{ status }}
         </div>
 
-        <form @submit.prevent="submit">
+        <form class="space-y-5" @submit.prevent="submit">
             <div>
                 <InputLabel for="email" value="Email" />
 
@@ -49,52 +58,57 @@ const submit = () => {
                     required
                     autofocus
                     autocomplete="username"
+                    placeholder="nama@synbarra.com"
+                    :aria-invalid="!!form.errors.email"
                 />
 
                 <InputError class="mt-2" :message="form.errors.email" />
             </div>
 
-            <div class="mt-4">
+            <div>
                 <InputLabel for="password" value="Password" />
 
-                <TextInput
-                    id="password"
-                    type="password"
-                    class="mt-1 block w-full"
-                    v-model="form.password"
-                    required
-                    autocomplete="current-password"
-                />
+                <div class="relative mt-1">
+                    <TextInput
+                        id="password"
+                        :type="showPassword ? 'text' : 'password'"
+                        class="block w-full pr-12"
+                        v-model="form.password"
+                        required
+                        autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        :aria-invalid="!!form.errors.password"
+                    />
+                    <button type="button" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-muted hover:text-ink" :aria-label="showPassword ? 'Sembunyikan password' : 'Tampilkan password'" @click="showPassword = !showPassword">
+                        <EyeOff v-if="showPassword" class="h-5 w-5" aria-hidden="true" />
+                        <Eye v-else class="h-5 w-5" aria-hidden="true" />
+                    </button>
+                </div>
 
                 <InputError class="mt-2" :message="form.errors.password" />
             </div>
 
-            <div class="mt-4 block">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 <label class="flex items-center">
                     <Checkbox name="remember" v-model:checked="form.remember" />
-                    <span class="ms-2 text-xs font-semibold text-slate-400"
-                        >Remember me</span
-                    >
+                    <span class="ms-2 text-sm text-muted">Ingat saya</span>
                 </label>
-            </div>
-
-            <div class="mt-4 flex items-center justify-end">
                 <Link
                     v-if="canResetPassword"
                     :href="route('password.request')"
-                    class="text-xs font-semibold text-slate-400 hover:text-indigo-400 hover:underline transition-colors"
+                    class="text-sm font-semibold text-accent hover:underline"
                 >
-                    Forgot your password?
+                    Lupa password?
                 </Link>
-
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Log in
-                </PrimaryButton>
             </div>
+            <PrimaryButton
+                class="w-full gap-2 py-3.5"
+                :class="{ 'opacity-25': form.processing }"
+                :disabled="form.processing"
+            >
+                {{ form.processing ? 'Memproses…' : 'Masuk' }}
+                <ArrowRight v-if="!form.processing" class="h-4 w-4" aria-hidden="true" />
+            </PrimaryButton>
         </form>
     </GuestLayout>
 </template>

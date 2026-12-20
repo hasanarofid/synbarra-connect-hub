@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Setting;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class DashboardController extends Controller
@@ -14,16 +15,18 @@ class DashboardController extends Controller
     /**
      * Display the admin dashboard home.
      */
-    public function index()
+    public function index(Request $request)
     {
+        $user = $request->user();
+
         return Inertia::render('Admin/Dashboard', [
             'stats' => [
-                'users_count' => User::count(),
-                'pages_count' => Page::count(),
-                'posts_count' => Post::count(),
-                'settings_count' => Setting::count(),
+                'users_count' => $user->can('manage users') ? User::count() : null,
+                'pages_count' => $user->can('manage pages') ? Page::count() : null,
+                'posts_count' => $user->can('manage posts') ? Post::count() : null,
+                'settings_count' => $user->can('manage settings') ? Setting::count() : null,
             ],
-            'recent_posts' => Post::with('category')->latest()->take(5)->get(),
+            'recent_posts' => $user->can('manage posts') ? Post::with('category')->latest()->take(5)->get() : [],
         ]);
     }
 }

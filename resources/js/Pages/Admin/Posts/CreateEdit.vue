@@ -69,89 +69,89 @@ const submit = () => {
     <div class="space-y-8 max-w-4xl">
       <!-- Header -->
       <div class="flex items-center gap-4">
-        <Link :href="route('admin.posts.index')" class="p-2 bg-slate-950 border border-slate-800 hover:bg-slate-900 rounded-xl text-slate-400 hover:text-slate-200 transition-colors">
+        <Link :href="route('admin.posts.index')" class="p-2 bg-surface border border-line hover:bg-subtle rounded-xl text-muted hover:text-ink transition-colors">
           <ChevronLeft class="w-5 h-5" />
         </Link>
         <div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-white">
+          <h2 class="text-3xl font-extrabold tracking-tight text-ink">
             {{ isEdit ? 'Edit Postingan' : 'Tulis Postingan Baru' }}
           </h2>
-          <p class="text-sm text-slate-400 mt-1">
+          <p class="text-sm text-muted mt-1">
             {{ isEdit ? 'Perbarui konten artikel atau deskripsi produk Anda.' : 'Tulis artikel atau deskripsi produk baru untuk diterbitkan.' }}
           </p>
         </div>
       </div>
 
       <!-- Form Card -->
-      <form @submit.prevent="submit" class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-slate-950/20">
+      <form @submit.prevent="submit" class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm">
         <div class="p-6 md:p-8 space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Title -->
             <div class="space-y-1 md:col-span-2">
-              <label for="title" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Judul Postingan</label>
+              <label for="title" class="text-xs font-bold text-muted uppercase tracking-wider">Judul Postingan</label>
               <input 
                 id="title"
                 v-model="form.title"
                 type="text" 
                 required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                class="w-full bg-subtle border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
                 placeholder="Masukkan judul postingan..."
                 @input="!isEdit && (form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''))"
               />
-              <div v-if="form.errors.title" class="text-xs text-rose-500 font-semibold">{{ form.errors.title }}</div>
+              <div v-if="form.errors.title" class="text-xs text-danger font-semibold">{{ form.errors.title }}</div>
             </div>
 
             <!-- Slug -->
             <div class="space-y-1">
-              <label for="slug" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Slug (URL)</label>
+              <label for="slug" class="text-xs font-bold text-muted uppercase tracking-wider">Slug (URL)</label>
               <input 
                 id="slug"
                 v-model="form.slug"
                 type="text" 
                 required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                class="w-full bg-subtle border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
                 placeholder="slug-url-postingan"
               />
-              <div v-if="form.errors.slug" class="text-xs text-rose-500 font-semibold">{{ form.errors.slug }}</div>
+              <div v-if="form.errors.slug" class="text-xs text-danger font-semibold">{{ form.errors.slug }}</div>
             </div>
 
             <!-- Category -->
             <div class="space-y-1">
-              <label for="category_id" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Kategori</label>
+              <label for="category_id" class="text-xs font-bold text-muted uppercase tracking-wider">Kategori</label>
               <select 
                 id="category_id"
                 v-model="form.category_id"
                 required
-                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                class="w-full bg-subtle border border-line rounded-xl px-4 py-2.5 text-sm text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
               >
                 <option value="" disabled>Pilih Kategori...</option>
                 <option v-for="cat in categories" :key="cat.id" :value="cat.id">
                   {{ cat.name }}
                 </option>
               </select>
-              <div v-if="form.errors.category_id" class="text-xs text-rose-500 font-semibold">{{ form.errors.category_id }}</div>
+              <div v-if="form.errors.category_id" class="text-xs text-danger font-semibold">{{ form.errors.category_id }}</div>
             </div>
           </div>
 
           <!-- Content (Textarea) -->
           <div class="space-y-1">
-            <label for="content" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Konten / Isi Artikel</label>
+            <label for="content" class="text-xs font-bold text-muted uppercase tracking-wider">Konten / Isi Artikel</label>
             <textarea 
               id="content"
               v-model="form.content"
               rows="12"
               required
-              class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250 resize-none"
+              class="w-full bg-subtle border border-line rounded-xl px-4 py-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250 resize-none"
               placeholder="Tulis artikel atau konten produk di sini..."
             ></textarea>
-            <div v-if="form.errors.content" class="text-xs text-rose-500 font-semibold">{{ form.errors.content }}</div>
+            <div v-if="form.errors.content" class="text-xs text-danger font-semibold">{{ form.errors.content }}</div>
           </div>
 
           <!-- Image and Configuration Settings Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start border-t border-slate-800 pt-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start border-t border-line pt-6">
             <!-- Image Upload Preview & Selector -->
             <div class="md:col-span-2 space-y-4">
-              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Gambar Cover / Postingan</label>
+              <label class="text-xs font-bold text-muted uppercase tracking-wider block">Gambar Cover / Postingan</label>
               
               <!-- Dashed Upload Zone -->
               <div 
@@ -159,7 +159,7 @@ const submit = () => {
                 @dragleave.prevent="isDragging = false"
                 @drop.prevent="handleDrop"
                 :class="[
-                  isDragging ? 'border-indigo-500 bg-indigo-500/5' : 'border-slate-800 bg-slate-900/20 hover:border-slate-700',
+                  isDragging ? 'border-accent bg-accent-soft' : 'border-line bg-subtle hover:border-line',
                   'border-2 border-dashed rounded-3xl p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 relative min-h-[160px]'
                 ]"
               >
@@ -180,30 +180,30 @@ const submit = () => {
                   />
                 </div>
                 <div v-else class="flex flex-col items-center gap-2">
-                  <div class="p-3 bg-indigo-500/10 rounded-xl text-indigo-400 border border-indigo-500/20">
+                  <div class="p-3 bg-accent-soft rounded-xl text-accent border border-accent">
                     <ImageIcon class="w-6 h-6" />
                   </div>
                   <div>
-                    <p class="text-xs font-semibold text-slate-200">Drag & drop cover di sini</p>
-                    <p class="text-[10px] text-slate-500 mt-0.5">Maksimal 2 MB (PNG, JPG, WEBP)</p>
+                    <p class="text-xs font-semibold text-ink">Drag & drop cover di sini</p>
+                    <p class="text-[10px] text-muted mt-0.5">Maksimal 2 MB (PNG, JPG, WEBP)</p>
                   </div>
                 </div>
               </div>
               
-              <div v-if="form.errors.image" class="text-xs text-rose-500 font-semibold mt-1">{{ form.errors.image }}</div>
+              <div v-if="form.errors.image" class="text-xs text-danger font-semibold mt-1">{{ form.errors.image }}</div>
             </div>
 
             <!-- Configuration / Visibility -->
-            <div class="space-y-4 md:col-span-1 md:border-l border-slate-800 md:pl-6">
-              <label class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Pengaturan Publikasi</label>
+            <div class="space-y-4 md:col-span-1 md:border-l border-line md:pl-6">
+              <label class="text-xs font-bold text-muted uppercase tracking-wider block">Pengaturan Publikasi</label>
               
               <!-- Status -->
               <div class="space-y-1">
-                <label for="status" class="text-xxs font-bold text-slate-500">Status</label>
+                <label for="status" class="text-xxs font-bold text-muted">Status</label>
                 <select 
                   id="status"
                   v-model="form.status"
-                  class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                  class="w-full bg-subtle border border-line rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
                 >
                   <option value="draft">Draft (Simpan Internal)</option>
                   <option value="published">Published (Tampil Publik)</option>
@@ -216,20 +216,20 @@ const submit = () => {
                   id="is_featured"
                   v-model="form.is_featured"
                   type="checkbox" 
-                  class="w-4 h-4 rounded text-indigo-650 focus:ring-indigo-650 bg-slate-900 border-slate-850"
+                  class="w-4 h-4 rounded text-accent focus:ring-accent bg-subtle border-line"
                 />
-                <label for="is_featured" class="text-xs font-semibold text-slate-350">Rekomendasikan (Featured)</label>
+                <label for="is_featured" class="text-xs font-semibold text-ink">Rekomendasikan (Featured)</label>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Footer Action -->
-        <div class="px-6 py-4 bg-slate-900/40 border-t border-slate-800 flex justify-end">
+        <div class="px-6 py-4 bg-subtle border-t border-line flex justify-end">
           <button 
             type="submit" 
             :disabled="form.processing"
-            class="inline-flex items-center px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all duration-200 cursor-pointer"
+            class="inline-flex items-center px-5 py-2.5 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-sm transition-all duration-200 cursor-pointer"
           >
             <Save class="w-4 h-4 mr-2" />
             {{ isEdit ? 'Perbarui Postingan' : 'Simpan & Publikasikan' }}

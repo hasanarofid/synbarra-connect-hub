@@ -41,18 +41,18 @@ const filteredItems = computed(() => {
 </script>
 
 <template>
-  <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-xl shadow-slate-950/20">
+  <div class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm">
     <!-- Header Controls -->
-    <div class="p-6 border-b border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="p-6 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="relative max-w-md w-full">
-        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+        <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted">
           <Search class="w-5 h-5" />
         </span>
         <input 
           v-model="search"
           type="text" 
           :placeholder="searchPlaceholder"
-          class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-colors"
+          class="w-full bg-subtle border border-line rounded-xl pl-10 pr-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-colors"
         />
       </div>
       <div class="flex items-center gap-2">
@@ -64,29 +64,29 @@ const filteredItems = computed(() => {
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead>
-          <tr class="border-b border-slate-800 bg-slate-900/40">
+          <tr class="border-b border-line bg-subtle">
             <th 
               v-for="header in headers" 
               :key="header.value" 
-              class="px-6 py-4 text-xs font-bold tracking-wider text-slate-400 uppercase"
+              class="px-6 py-4 text-xs font-bold tracking-wider text-muted uppercase"
             >
               {{ header.text }}
             </th>
-            <th v-if="showActions" class="px-6 py-4 text-xs font-bold tracking-wider text-slate-400 uppercase text-right">
+            <th v-if="showActions" class="px-6 py-4 text-xs font-bold tracking-wider text-muted uppercase text-right">
               Aksi
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-slate-800/60">
+        <tbody class="divide-y divide-line">
           <tr 
             v-for="(item, index) in filteredItems" 
             :key="item.id || index"
-            class="hover:bg-slate-900/30 transition-colors"
+            class="hover:bg-subtle transition-colors"
           >
             <td 
               v-for="header in headers" 
               :key="header.value" 
-              class="px-6 py-4.5 text-sm text-slate-300"
+              class="px-6 py-4.5 text-sm text-ink"
             >
               <!-- Slot override for custom formatting -->
               <slot :name="`cell(${header.value})`" :item="item">
@@ -95,8 +95,8 @@ const filteredItems = computed(() => {
                   v-if="header.type === 'badge'"
                   :class="[
                     item[header.value] === 'published' || item[header.value] === true || item[header.value] === 'active' || item[header.value] === 1
-                      ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                      : 'bg-slate-800 text-slate-400 border border-slate-700',
+                      ? 'bg-emerald-500/10 text-success border border-emerald-500/20'
+                      : 'bg-subtle text-muted border border-line',
                     'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold'
                   ]"
                 >
@@ -120,14 +120,14 @@ const filteredItems = computed(() => {
               <div class="flex items-center justify-end gap-2">
                 <button 
                   @click="emit('edit', item)" 
-                  class="p-2 text-indigo-400 hover:bg-indigo-600/10 rounded-lg transition-colors"
+                  class="p-2 text-accent hover:bg-accent-soft rounded-lg transition-colors"
                   title="Edit"
                 >
                   <Edit2 class="w-4 h-4" />
                 </button>
                 <button 
                   @click="emit('delete', item)" 
-                  class="p-2 text-rose-400 hover:bg-rose-600/10 rounded-lg transition-colors"
+                  class="p-2 text-danger hover:bg-rose-600/10 rounded-lg transition-colors"
                   title="Hapus"
                 >
                   <Trash2 class="w-4 h-4" />
@@ -138,7 +138,7 @@ const filteredItems = computed(() => {
           
           <!-- Empty State -->
           <tr v-if="filteredItems.length === 0">
-            <td :colspan="headers.length + (showActions ? 1 : 0)" class="px-6 py-12 text-center text-slate-500 text-sm">
+            <td :colspan="headers.length + (showActions ? 1 : 0)" class="px-6 py-12 text-center text-muted text-sm">
               Tidak ada data yang ditemukan.
             </td>
           </tr>

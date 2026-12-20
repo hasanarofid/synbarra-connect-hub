@@ -1,5 +1,7 @@
 # Laravel Vue CMS Boilerplate
 
+> **Synbarra Content Hub:** [Dokumentasi pengembangan per fase](docs/README.md) · [Audit repository](docs/phase-0-audit.md). Framework aktual Laravel 13; instruksi template di bawah merupakan referensi awal. Saat database sudah terisi, jangan jalankan `migrate:fresh --seed` karena menghapus data. Kredensial seed default tidak boleh dipakai untuk deployment.
+
 CMS Boilerplate modular berkinerja tinggi yang dibangun menggunakan **Laravel 11**, **Vue 3 (Inertia.js)**, **Tailwind CSS**, dan **Spatie Permission**. Didesain khusus sebagai dasar proyek siap pakai (ready-to-deploy) untuk mempercepat pembuatan website perusahaan, portofolio, landing page, atau portal berita.
 
 ---
@@ -23,9 +25,10 @@ Template CMS Boilerplate ini dimiliki dan dikembangkan oleh:
 
 ## 🚀 Panduan Memulai Lokal
 
-### 1. Migrasi & Seed Database
+### 1. Migrasi database (tanpa reset)
 ```bash
-php artisan migrate:fresh --seed
+php artisan migrate
+php artisan db:seed --class=RoleAndPermissionSeeder
 ```
 
 ### 2. Hubungkan Storage Link
@@ -42,7 +45,6 @@ npm run dev
 php artisan serve
 ```
 
-### 🔑 Kredensial Pengguna Seeded
-- **Admin**: `admin@cms.com` / `password`
-- **Editor**: `editor@cms.com` / `password`
-- **Client**: `client@cms.com` / `password`
+### Akses internal
+
+Registrasi publik dinonaktifkan. Akun yang sudah ada tetap berlaku; ubah password bawaan melalui profil. Seeder tidak membuat atau mereset akun lagi. Untuk database baru, provision akun admin melalui terminal lokal setelah menjalankan seeder role. Gunakan akun email yang dikuasai tim dan password acak kuat; atur password melalui reset setelah mail dikonfigurasi. Lihat [checkpoint Phase 1](docs/phase-1-internal-mvp.md) untuk pengujian lokal dan risiko sebelum deployment.

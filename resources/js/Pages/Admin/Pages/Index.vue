@@ -55,13 +55,14 @@ const handleDelete = (item) => {
       <!-- Title Page -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-3xl font-extrabold tracking-tight text-white">Pages & Sections</h2>
-          <p class="text-sm text-slate-400 mt-1">Kelola halaman dinamis dan susunan konten visual landing page Anda.</p>
+          <h2 class="text-3xl font-extrabold tracking-tight text-ink">Pages & Sections</h2>
+          <p class="text-sm text-muted mt-1">Kelola halaman dinamis dan susunan konten visual landing page Anda.</p>
         </div>
-        <div>
-          <button 
+        <div class="flex flex-wrap items-center gap-2">
+          <Link :href="route('admin.cms.preview')" class="inline-flex items-center rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-ink hover:bg-subtle">Preview CMS</Link>
+          <button
             @click="isModalOpen = true"
-            class="inline-flex items-center px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+            class="inline-flex items-center px-4 py-2.5 bg-teal-700 hover:bg-teal-800 text-sm font-semibold text-white rounded-xl shadow-sm transition-all cursor-pointer"
           >
             <Plus class="w-4.5 h-4.5 mr-1.5" />
             Halaman Baru
@@ -79,7 +80,7 @@ const handleDelete = (item) => {
         @delete="handleDelete"
       >
         <template #cell(sections_count)="{ item }">
-          <span class="text-slate-450 font-medium">
+          <span class="text-muted font-medium">
             {{ item.sections_count }} bagian
           </span>
         </template>
@@ -87,66 +88,66 @@ const handleDelete = (item) => {
 
       <!-- Custom Page Modal -->
       <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div @click="isModalOpen = false" class="fixed inset-0 bg-slate-950/80"></div>
-        <div class="relative bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl z-10">
-          <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-            <h3 class="text-base font-bold text-white">Buat Halaman Baru</h3>
-            <button @click="isModalOpen = false" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800">
+        <div @click="isModalOpen = false" class="fixed inset-0 bg-slate-950/60"></div>
+        <div class="relative bg-subtle border border-line rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl z-10">
+          <div class="flex items-center justify-between px-6 py-4 border-b border-line">
+            <h3 class="text-base font-bold text-ink">Buat Halaman Baru</h3>
+            <button @click="isModalOpen = false" class="p-1.5 text-muted hover:text-ink rounded-lg hover:bg-subtle">
               <X class="w-5 h-5" />
             </button>
           </div>
           <form @submit.prevent="createPage" class="p-6 space-y-4">
             <div class="space-y-1">
-              <label for="title" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Judul Halaman</label>
+              <label for="title" class="text-xs font-bold text-muted uppercase tracking-wider">Judul Halaman</label>
               <input 
                 id="title"
                 v-model="form.title"
                 type="text" 
                 required
-                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                class="w-full bg-surface border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
                 placeholder="Contoh: Tentang Kami"
                 @input="form.slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')"
               />
-              <div v-if="form.errors.title" class="text-xs text-rose-500 font-semibold">{{ form.errors.title }}</div>
+              <div v-if="form.errors.title" class="text-xs text-danger font-semibold">{{ form.errors.title }}</div>
             </div>
 
             <div class="space-y-1">
-              <label for="slug" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Slug (URL)</label>
+              <label for="slug" class="text-xs font-bold text-muted uppercase tracking-wider">Slug (URL)</label>
               <input 
                 id="slug"
                 v-model="form.slug"
                 type="text" 
                 required
-                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250"
+                class="w-full bg-surface border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
                 placeholder="tentang-kami"
               />
-              <div v-if="form.errors.slug" class="text-xs text-rose-500 font-semibold">{{ form.errors.slug }}</div>
+              <div v-if="form.errors.slug" class="text-xs text-danger font-semibold">{{ form.errors.slug }}</div>
             </div>
 
             <div class="space-y-1">
-              <label for="meta_description" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Deskripsi SEO (Meta Description)</label>
+              <label for="meta_description" class="text-xs font-bold text-muted uppercase tracking-wider">Deskripsi SEO (Meta Description)</label>
               <textarea 
                 id="meta_description"
                 v-model="form.meta_description"
                 rows="3"
-                class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-slate-100 placeholder-slate-650 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-250 resize-none"
+                class="w-full bg-surface border border-line rounded-xl px-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250 resize-none"
                 placeholder="Tulis deskripsi meta SEO..."
               ></textarea>
-              <div v-if="form.errors.meta_description" class="text-xs text-rose-500 font-semibold">{{ form.errors.meta_description }}</div>
+              <div v-if="form.errors.meta_description" class="text-xs text-danger font-semibold">{{ form.errors.meta_description }}</div>
             </div>
 
-            <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
+            <div class="pt-4 border-t border-line flex justify-end gap-3">
               <button 
                 type="button" 
                 @click="isModalOpen = false" 
-                class="px-4 py-2 bg-slate-800 hover:bg-slate-750 text-sm font-semibold text-slate-300 rounded-xl transition-colors cursor-pointer"
+                class="px-4 py-2 bg-subtle hover:bg-subtle text-sm font-semibold text-ink rounded-xl transition-colors cursor-pointer"
               >
                 Batal
               </button>
               <button 
                 type="submit" 
                 :disabled="form.processing"
-                class="inline-flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+                class="inline-flex items-center px-4 py-2 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-sm transition-all cursor-pointer"
               >
                 <Save class="w-4 h-4 mr-1.5" />
                 Simpan Halaman

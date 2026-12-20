@@ -4,7 +4,15 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>Synbarra Content Hub</title>
+        <link rel="icon" type="image/png" href="/synbarra-icon.png">
+        <script>
+            (() => {
+                let theme;
+                try { theme = localStorage.getItem('synbarra-theme'); } catch {}
+                document.documentElement.classList.toggle('dark', theme === 'dark' || (theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+            })();
+        </script>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

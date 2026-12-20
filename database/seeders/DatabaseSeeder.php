@@ -2,11 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use App\Models\Category;
 use App\Models\Post;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,34 +15,6 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Seed Roles and Permissions
         $this->call(RoleAndPermissionSeeder::class);
-
-        // 2. Seed Default Users and Assign Roles
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@cms.com'],
-            [
-                'name' => 'Admin CMS',
-                'password' => bcrypt('password'),
-            ]
-        );
-        $admin->assignRole('admin');
-
-        $editor = User::updateOrCreate(
-            ['email' => 'editor@cms.com'],
-            [
-                'name' => 'Editor CMS',
-                'password' => bcrypt('password'),
-            ]
-        );
-        $editor->assignRole('editor');
-
-        $client = User::updateOrCreate(
-            ['email' => 'client@cms.com'],
-            [
-                'name' => 'Client CMS',
-                'password' => bcrypt('password'),
-            ]
-        );
-        $client->assignRole('client');
 
         // 3. Seed Settings
         $this->call(SettingSeeder::class);

@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    :root {
+        color-scheme: light;
+        --hub-canvas: 244 247 247;
+        --hub-surface: 255 255 255;
+        --hub-subtle: 235 241 241;
+        --hub-line: 207 220 223;
+        --hub-ink: 24 39 51;
+        --hub-muted: 82 102 115;
+        --hub-accent: 15 110 105;
+        --hub-accent-soft: 222 244 239;
+        --hub-violet: 109 62 179;
+        --hub-danger: 185 44 65;
+        --hub-success: 21 112 82;
+    }
+
+    :root.dark {
+        color-scheme: dark;
+        --hub-canvas: 20 29 42;
+        --hub-surface: 30 41 55;
+        --hub-subtle: 39 53 68;
+        --hub-line: 63 80 96;
+        --hub-ink: 230 237 243;
+        --hub-muted: 169 187 202;
+        --hub-accent: 107 220 197;
+        --hub-accent-soft: 29 67 66;
+        --hub-violet: 196 171 247;
+        --hub-danger: 255 153 169;
+        --hub-success: 110 220 169;
+    }
+
+    body { @apply bg-canvas text-ink; }
+    :focus-visible { outline: 2px solid rgb(var(--hub-accent)); outline-offset: 3px; }
+    ::selection { background: rgb(var(--hub-accent-soft)); color: rgb(var(--hub-ink)); }
+}

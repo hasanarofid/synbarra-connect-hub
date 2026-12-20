@@ -22,7 +22,7 @@ class HomeController extends Controller
         
         // Append site_logo_url
         $logoSetting = $settingsRaw->firstWhere('key', 'site_logo');
-        $settings['site_logo_url'] = $logoSetting ? $logoSetting->image_url : null;
+        $settings['site_logo_url'] = $logoSetting?->value ? Storage::disk('public')->url($logoSetting->value) : null;
 
         // 2. Get active pages for navigation menu
         $navigation = Page::where('is_active', true)
