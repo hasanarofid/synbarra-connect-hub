@@ -15,7 +15,7 @@ Status: registry manual tersedia; OAuth/publishing otomatis belum aktif. Audit d
 
 1. Konfirmasi kepemilikan akun, jenis account, brand mapping dan developer app. Jangan meminta password akun sosial.
 2. Siapkan HTTPS domain staging, callback resmi per platform, privacy policy, data deletion URL, contact dan app review. Verifikasi redirect URI exact. Localhost dipakai hanya jika provider mendukung.
-3. Konfigurasi backend via `config/services.php` dan `.env` (bukan commit secret): client ID, client secret, redirect URL, API version. Tambahkan variabel sesuai provider saat integrasi, tidak membuat credential dummy sekarang.
+3. Client ID/secret dan AI API key dapat disimpan terenkripsi via Settings > Integrations. `APP_KEY` tetap server-side; endpoint dan API version ditentukan adapter backend. Lihat [panduan credential](api-credentials-setup.md). OAuth redirect/callback belum diaktifkan.
 4. OAuth state sekali pakai terikat user/org/account, PKCE jika tersedia, least scopes. Simpan access/refresh token encrypted, provider account ID, expiry, scopes dan status koneksi; jangan kirim token ke Vue/flash/log. Revoke/disconnect/reconnect dan webhook signature jika ada.
 5. Publisher harus menyimpan operation/container ID, external post ID, hasil verifikasi dan log tersanitasi. Claim job atomik, retry terbatas/backoff, hormati rate limits; timeout ambigu reconciliation sebelum retry untuk mencegah post ganda. HTTP request accepted bukan bukti published.
 6. Asset download dan copy caption sebagai fallback. Validasi format/durasi/ukuran sesuai platform. Media draft privat, URL sementara hanya untuk asset yang perlu di-fetch provider. Analytics hanya data resmi dan definisi metric yang diketahui.

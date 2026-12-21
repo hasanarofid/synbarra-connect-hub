@@ -14,7 +14,10 @@ import {
   ChevronLeft,
   ChevronRight,
   Building2,
-  Share2
+  Share2,
+  Image as ImageIcon,
+  Sparkles,
+  Calendar
 } from '@lucide/vue';
 
 const page = usePage();
@@ -28,8 +31,13 @@ const navigation = computed(() => [
   { name: 'Dashboard', group: 'Workspace', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
   ...(page.props.auth.can.brands ? [{ name: 'Brands', group: 'Workspace', href: route('admin.brands.index'), icon: Building2, current: route().current('admin.brands.*') }] : []),
   ...(page.props.auth.can.socialAccounts ? [{ name: 'Social Accounts', group: 'Workspace', href: route('admin.social-accounts.index'), icon: Share2, current: route().current('admin.social-accounts.*') }] : []),
+  ...(page.props.auth.can.contents ? [{ name: 'All Content', group: 'Content Studio', href: route('admin.contents.index'), icon: FileText, current: route().current('admin.contents.*') }] : []),
+  ...(page.props.auth.can.contents ? [{ name: 'AI Generator', group: 'Content Studio', href: route('admin.ai-generator.index'), icon: Sparkles, current: route().current('admin.ai-generator.*') }] : []),
+  ...(page.props.auth.can.contents ? [{ name: 'Calendar', group: 'Content Studio', href: route('admin.calendar.index'), icon: Calendar, current: route().current('admin.calendar.*') }] : []),
+  ...(page.props.auth.can.media ? [{ name: 'Media Library', group: 'Content Studio', href: route('admin.media.index'), icon: ImageIcon, current: route().current('admin.media.*') }] : []),
   ...(page.props.auth.can.pages ? [{ name: 'Pages & Sections', group: 'Website & CMS', href: route('admin.pages.index'), icon: Layers, current: route().current('admin.pages.*') }] : []),
   ...(page.props.auth.can.posts ? [{ name: 'Posts & Categories', group: 'Website & CMS', href: route('admin.posts.index'), icon: FileText, current: route().current('admin.posts.*') }] : []),
+  ...(page.props.auth.can.integrations ? [{ name: 'Integrations', group: 'Pengaturan', href: route('admin.integrations.index'), icon: Share2, current: route().current('admin.integrations.*') }] : []),
   ...(page.props.auth.can.settings ? [{ name: 'Web Settings', group: 'Pengaturan', href: route('admin.settings.index'), icon: SettingsIcon, current: route().current('admin.settings.index') }] : []),
 ]);
 

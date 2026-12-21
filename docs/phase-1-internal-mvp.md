@@ -52,3 +52,14 @@ Pesan `These credentials do not match our records.` terjadi sebelum pengecekan r
 - Migration `2026_12_21_000001_create_marketing_workspace` menambah organizations, brands, social_accounts dan ownership users. Backup MySQL sebelum migration dibuat di `/tmp/synbarra-db-before-marketing-9xUMcF` (akses file privat; jangan commit). Migration lokal berhasil, 9 Ran. Existing 1 user dan 2 artikel tetap ada. Seed 2 brand dan 1 akun Instagram manual. Tidak ada token atau login sosial yang disimpan.
 - CRUD brands termasuk guideline dan upload logo privat, CRUD akun sosial enam platform dan filter brand. Validasi, permission admin, scope organization, FK restrict dan unique index. Dashboard menampilkan jumlah brand/akun aktual. [Panduan API](social-media-api-integration.md) untuk Phase 2.
 - Test: 27 lulus, 104 assertions; build sukses. Uji visual lokal: tambah/edit brand, upload logo, tambah/edit/nonaktif/hapus akun, cek filter dan larangan hapus brand berisi akun; uji editor artikel full width, light/dark, mobile. Belum diuji visual dengan sesi admin kerja. Dependency hardening dan provisioning lanjutan tetap pending; belum siap deployment publik.
+
+## Checkpoint 1.2 — Content Studio & Media Library
+
+CRUD konten editorial, varian platform, Media Library privat dan dashboard count telah diterapkan. Schema additive, scope organization/brand, permission admin/editor, pagination dan validasi upload. Lihat [detail implementasi dan checklist](phase-1-2-content-studio.md). Migration MySQL sudah diterapkan; tidak ada seed konten contoh.
+
+## Checkpoint 1.3 — AI Generator, Content Calendar & DB Credentials
+
+- **Integrations (`Settings -> Integrations`)**: Penyimpanan credential terenkripsi per organisasi (`provider_credentials`) untuk Meta, Instagram, Threads, Google/YouTube, LinkedIn, TikTok, Google Gemini, dan OpenAI. Panduan lengkap ada di [api-credentials-setup.md](api-credentials-setup.md).
+- **AI Content Generator (`/admin/ai-generator`)**: Membaca API key Gemini/OpenAI dari database terenkripsi (dengan fallback ke `config/services.php` / `.env`), menyuntikkan guideline brand, menghasilkan output terstruktur per platform, dan menyimpan sebagai draft tanpa menghilangkan input jika terjadi error API.
+- **Content Calendar & Duplicate (`/admin/calendar` & `contents.duplicate`)**: Menambahkan `social_account_id`, `scheduled_at`, dan `publish_status` pada `content_publications` (migration `2026_12_21_000004`). Mendukung tampilan Bulan/List, penjadwalan varian belum terjadwal, reschedule, dan duplikasi konten.
+- Validasi: 31 test PHPUnit lulus (264 assertions) dan Vite build sukses. Siap uji lokal sebelum lanjut Checkpoint 1.4 (Manual publish & pilot).

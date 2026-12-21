@@ -20,4 +20,14 @@ class Brand extends Model
     {
         return $this->hasMany(SocialAccount::class);
     }
+
+    public function contents(): HasMany
+    {
+        return $this->hasMany(Content::class);
+    }
+
+    public function mediaAssets(): HasMany
+    {
+        return $this->hasMany(MediaAsset::class);
+    }
 }

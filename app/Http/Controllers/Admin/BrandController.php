@@ -64,6 +64,9 @@ class BrandController extends Controller
         if ($brand->socialAccounts()->exists()) {
             return back()->with('error', 'Hapus akun sosial terkait sebelum menghapus brand.');
         }
+        if ($brand->contents()->exists() || $brand->mediaAssets()->exists()) {
+            return back()->with('error', 'Brand masih memiliki konten atau media. Hapus data terkait terlebih dahulu.');
+        }
 
         $brand->delete();
         if ($brand->logo_path) {

@@ -25,6 +25,9 @@ class RoleAndPermissionSeeder extends Seeder
             'manage users',
             'manage brands',
             'manage social accounts',
+            'manage contents',
+            'manage media',
+            'manage integrations',
         ];
 
         foreach ($permissions as $permission) {
@@ -36,7 +39,7 @@ class RoleAndPermissionSeeder extends Seeder
         $adminRole->givePermissionTo(Permission::all());
 
         $editorRole = Role::findOrCreate('editor');
-        $editorRole->givePermissionTo(['manage pages', 'manage posts']);
+        $editorRole->givePermissionTo(['manage pages', 'manage posts', 'manage contents', 'manage media']);
 
         $clientRole = Role::findOrCreate('client');
     }

@@ -34,6 +34,8 @@ php artisan db:seed --class=MarketingWorkspaceSeeder
 
 Seeder marketing hanya untuk bootstrap dua brand internal dan satu akun Instagram manual. Jangan jalankan rutin setelah brand dihapus atau slug diubah. Lihat [schema dan menu](docs/admin-menu-database.md) serta [persiapan API media sosial](docs/social-media-api-integration.md). Untuk instalasi baru setelah migration, assign `organization_id` saat provisioning user agar mendapat akses marketing.
 
+Phase 1.2: [Content Studio & Media Library](docs/phase-1-2-content-studio.md). Jalankan migration dan seeder permission untuk mengaktifkan menu baru; cek batas upload PHP pada panduan tersebut.
+
 ### 2. Hubungkan Storage Link
 ```bash
 php artisan storage:link

@@ -24,7 +24,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Vite::prefetch(concurrency: 3);
         Gate::define('access workspace', fn (User $user) => $user->canAny([
-            'manage pages', 'manage posts', 'manage settings', 'manage users', 'manage brands', 'manage social accounts',
+            'manage pages', 'manage posts', 'manage settings', 'manage users', 'manage brands', 'manage social accounts', 'manage contents', 'manage media', 'manage integrations',
         ]));
         Gate::define('access marketing', fn (User $user) => $user->organization_id !== null);
     }

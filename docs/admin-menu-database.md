@@ -7,7 +7,7 @@ Implementasi bertahap; menu aktif harus memiliki halaman dan aksi yang berfungsi
 | Workspace / Dashboard | Read agregat & shortcut | brands, social_accounts; publication/analytics kemudian | 1.1 |
 | Workspace / Brands | Create, list/search, edit guideline/logo, delete jika tidak memiliki akun | brands | 1.1 |
 | Workspace / Social Accounts | CRUD, filter brand, aktif/nonaktif, URL profil | social_accounts | 1.1 |
-| Content Studio / All Content | CRUD ide/draft, preview, varian platform, archive, duplicate | contents, content_publications | 1.2 |
+| Content Studio / All Content | CRUD ide/draft, preview, varian platform, archive; duplicate pada 1.3 | contents, content_publications | 1.2 |
 | Content Studio / Media Library | Upload/list/search/edit tags/delete bila tidak dipakai | media_assets, content_media | 1.2 |
 | Content Studio / AI Generator | Generate/rewrite, save draft; bukan CRUD provider token | contents, AI service backend | 1.3 |
 | Content Studio / Calendar | List/month/week/day, schedule/reschedule/duplicate | content_publications | 1.3–1.4 |
@@ -31,11 +31,13 @@ Organization migration backfill user existing ke Synbarra karena instalasi ini s
 
 Seed idempotent `MarketingWorkspaceSeeder` memasukkan Synbarra Technologies, InvoiceRapi dan Instagram @synbarra.tech dari brief. Logo/tone/pillars/warna/CTA yang belum disetujui tidak direkayasa. Jangan menjalankan seed ini otomatis setelah user menghapus atau mengganti slug brand; seed untuk bootstrap saja.
 
-## Schema tahap berikutnya
+## Schema Content Studio (diterapkan 1.2)
 
 - `contents`: brand_id, owner_id, title, objective, pillar, language, editorial status, hook, caption, hashtags JSON, cta, image_prompt, video_script; index brand/status/date.
-- `content_publications`: content_id, social_account_id, variant caption/CTA/hashtags, status, scheduled_at/published_at UTC, mode manual/API, URL, confirmed_by; index status/scheduled_at; unique account/external ID setelah integrasi.
+- `content_publications`: content_id, platform, variant caption/CTA/hashtags, unique content/platform. Target account dan jadwal/status publikasi ditambahkan pada 1.3–1.4.
 - `media_assets` private disk/path/mime/size/metadata/tags; `content_media` pivot unique content/asset. FK restrict penggunaan aset.
+## Schema tahap berikutnya
+
 - `content_approvals`, `publishing_attempts`, `activities`: approval revision, operation ID, idempotency key, outcome/response sanitized, actor and timestamps.
 - `campaigns`, `analytics_snapshots`, `seo_keywords`, `leads`: detail dan index pada [audit](phase-0-audit.md). Metrics nullable jika API tidak menyediakan; tidak menjumlahkan cumulative snapshot.
 
