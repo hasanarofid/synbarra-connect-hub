@@ -92,7 +92,7 @@ const handleDelete = (item) => {
 
       <div class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
         <!-- Posts List -->
-        <div class="lg:col-span-3">
+        <div class="lg:col-span-3 min-w-0">
           <DataTable 
             :items="tableItems" 
             :headers="headers" 

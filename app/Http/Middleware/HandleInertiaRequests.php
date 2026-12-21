@@ -38,6 +38,8 @@ class HandleInertiaRequests extends Middleware
                     'pages' => $request->user()?->can('manage pages') ?? false,
                     'posts' => $request->user()?->can('manage posts') ?? false,
                     'settings' => $request->user()?->can('manage settings') ?? false,
+                    'brands' => $request->user()?->can('access marketing') && $request->user()->can('manage brands'),
+                    'socialAccounts' => $request->user()?->can('access marketing') && $request->user()->can('manage social accounts'),
                 ],
             ],
             'flash' => [

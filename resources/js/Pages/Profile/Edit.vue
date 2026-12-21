@@ -28,27 +28,27 @@ defineProps({
         </template>
 
         <div class="py-12">
-            <div class="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
+            <div class="mx-auto w-full grid gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:items-start lg:px-8">
                 <div
                     class="bg-surface border border-line p-4 shadow-sm rounded-2xl sm:p-8"
                 >
                     <UpdateProfileInformationForm
                         :must-verify-email="mustVerifyEmail"
                         :status="status"
-                        class="max-w-xl"
+                        class="w-full"
                     />
                 </div>
 
                 <div
                     class="bg-surface border border-line p-4 shadow-sm rounded-2xl sm:p-8"
                 >
-                    <UpdatePasswordForm class="max-w-xl" />
+                    <UpdatePasswordForm class="w-full" />
                 </div>
 
                 <div
-                    class="bg-surface border border-line p-4 shadow-sm rounded-2xl sm:p-8"
+                    class="bg-surface border border-line p-4 shadow-sm rounded-2xl sm:p-8 lg:col-span-2"
                 >
-                    <DeleteUserForm class="max-w-xl" />
+                    <DeleteUserForm class="w-full" />
                 </div>
             </div>
         </div>

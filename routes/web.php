@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\PageController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\SocialAccountController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -26,6 +28,15 @@ Route::middleware('auth')->group(function () {
 // Admin CMS Routes
 Route::middleware(['auth', 'can:access workspace'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware('can:access marketing')->group(function () {
+        Route::middleware('can:manage brands')->group(function () {
+            Route::get('brands/{brand}/logo', [BrandController::class, 'logo'])->name('brands.logo');
+            Route::resource('brands', BrandController::class)->except('show');
+        });
+        Route::resource('social-accounts', SocialAccountController::class)
+            ->only(['index', 'store', 'update', 'destroy'])->middleware('can:manage social accounts');
+    });
     
     // Settings
     Route::get('/settings', [SettingController::class, 'index'])->middleware('can:manage settings')->name('settings.index');

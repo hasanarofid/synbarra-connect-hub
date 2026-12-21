@@ -56,7 +56,7 @@ const submit = () => {
   <Head title="Web Settings" />
 
   <AdminLayout>
-    <div class="space-y-8 max-w-4xl">
+    <div class="space-y-6 w-full min-w-0">
       <!-- Title -->
       <div>
         <h2 class="text-3xl font-extrabold tracking-tight text-ink">Web Settings</h2>

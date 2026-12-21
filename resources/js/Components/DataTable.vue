@@ -43,7 +43,7 @@ const filteredItems = computed(() => {
 <template>
   <div class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm">
     <!-- Header Controls -->
-    <div class="p-6 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div class="p-4 sm:p-5 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="relative max-w-md w-full">
         <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted">
           <Search class="w-5 h-5" />
@@ -55,7 +55,7 @@ const filteredItems = computed(() => {
           class="w-full bg-subtle border border-line rounded-xl pl-10 pr-4 py-2.5 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-colors"
         />
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
         <slot name="actions-header" />
       </div>
     </div>
@@ -86,7 +86,7 @@ const filteredItems = computed(() => {
             <td 
               v-for="header in headers" 
               :key="header.value" 
-              class="px-6 py-4.5 text-sm text-ink"
+              class="px-4 sm:px-6 py-4 text-sm text-ink"
             >
               <!-- Slot override for custom formatting -->
               <slot :name="`cell(${header.value})`" :item="item">
@@ -116,7 +116,7 @@ const filteredItems = computed(() => {
             </td>
             
             <!-- Actions -->
-            <td v-if="showActions" class="px-6 py-4.5 text-sm text-right whitespace-nowrap">
+            <td v-if="showActions" class="px-4 sm:px-6 py-4 text-sm text-right whitespace-nowrap">
               <div class="flex items-center justify-end gap-2">
                 <button 
                   @click="emit('edit', item)" 

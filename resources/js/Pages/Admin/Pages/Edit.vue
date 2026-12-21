@@ -70,7 +70,7 @@ const removeTestimonialItem = (index) => {
   <Head :title="`Edit Halaman: ${page.title}`" />
 
   <AdminLayout>
-    <div class="space-y-8 max-w-6xl">
+    <div class="space-y-6 w-full min-w-0">
       <!-- Header -->
       <div class="flex items-center gap-4">
         <Link :href="route('admin.pages.index')" class="p-2 bg-surface border border-line hover:bg-subtle rounded-xl text-muted hover:text-ink transition-colors">

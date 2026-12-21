@@ -66,10 +66,10 @@ const submit = () => {
   <Head :title="isEdit ? 'Edit Postingan' : 'Tulis Postingan Baru'" />
 
   <AdminLayout>
-    <div class="space-y-8 max-w-4xl">
+    <div class="space-y-6 w-full min-w-0">
       <!-- Header -->
       <div class="flex items-center gap-4">
-        <Link :href="route('admin.posts.index')" class="p-2 bg-surface border border-line hover:bg-subtle rounded-xl text-muted hover:text-ink transition-colors">
+        <Link :href="route('admin.posts.index')" aria-label="Kembali ke artikel" class="p-2 bg-surface border border-line hover:bg-subtle rounded-xl text-muted hover:text-ink transition-colors">
           <ChevronLeft class="w-5 h-5" />
         </Link>
         <div>
@@ -84,7 +84,8 @@ const submit = () => {
 
       <!-- Form Card -->
       <form @submit.prevent="submit" class="bg-surface border border-line rounded-2xl overflow-hidden shadow-sm">
-        <div class="p-6 md:p-8 space-y-6">
+        <div class="p-4 sm:p-6 grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start">
+          <div class="min-w-0 space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <!-- Title -->
             <div class="space-y-1 md:col-span-2">
@@ -141,17 +142,18 @@ const submit = () => {
               v-model="form.content"
               rows="12"
               required
-              class="w-full bg-subtle border border-line rounded-xl px-4 py-3 text-sm text-ink placeholder-muted focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250 resize-none"
+              class="hub-field min-h-[320px] resize-y"
               placeholder="Tulis artikel atau konten produk di sini..."
             ></textarea>
             <div v-if="form.errors.content" class="text-xs text-danger font-semibold">{{ form.errors.content }}</div>
           </div>
 
+          </div>
           <!-- Image and Configuration Settings Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start border-t border-line pt-6">
+          <div class="min-w-0 space-y-6 border-t border-line pt-6 xl:border-t-0 xl:border-l xl:pl-6 xl:pt-0">
             <!-- Image Upload Preview & Selector -->
-            <div class="md:col-span-2 space-y-4">
-              <label class="text-xs font-bold text-muted uppercase tracking-wider block">Gambar Cover / Postingan</label>
+            <div class="space-y-3">
+              <label for="image" class="text-sm font-semibold text-ink block">Gambar cover</label>
               
               <!-- Dashed Upload Zone -->
               <div 
@@ -167,7 +169,7 @@ const submit = () => {
                   id="image"
                   type="file" 
                   class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
-                  accept="image/*"
+                  accept="image/png,image/jpeg,image/webp"
                   @change="handleImageChange"
                 />
 
@@ -194,8 +196,8 @@ const submit = () => {
             </div>
 
             <!-- Configuration / Visibility -->
-            <div class="space-y-4 md:col-span-1 md:border-l border-line md:pl-6">
-              <label class="text-xs font-bold text-muted uppercase tracking-wider block">Pengaturan Publikasi</label>
+            <div class="space-y-4 border-t border-line pt-5">
+              <h3 class="text-sm font-semibold text-ink">Pengaturan publikasi</h3>
               
               <!-- Status -->
               <div class="space-y-1">
@@ -203,11 +205,12 @@ const submit = () => {
                 <select 
                   id="status"
                   v-model="form.status"
-                  class="w-full bg-subtle border border-line rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent transition-all duration-250"
+                  class="hub-field"
                 >
                   <option value="draft">Draft (Simpan Internal)</option>
                   <option value="published">Published (Tampil Publik)</option>
                 </select>
+                <div v-if="form.errors.status" class="text-xs text-danger">{{ form.errors.status }}</div>
               </div>
 
               <!-- Featured -->
@@ -232,7 +235,7 @@ const submit = () => {
             class="inline-flex items-center px-5 py-2.5 bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-sm font-semibold text-white rounded-xl shadow-sm transition-all duration-200 cursor-pointer"
           >
             <Save class="w-4 h-4 mr-2" />
-            {{ isEdit ? 'Perbarui Postingan' : 'Simpan & Publikasikan' }}
+            {{ form.processing ? 'Menyimpan...' : (isEdit ? 'Perbarui artikel' : form.status === 'draft' ? 'Simpan draft' : 'Simpan artikel') }}
           </button>
         </div>
       </form>

@@ -23,6 +23,8 @@ class RoleAndPermissionSeeder extends Seeder
             'manage pages',
             'manage posts',
             'manage users',
+            'manage brands',
+            'manage social accounts',
         ];
 
         foreach ($permissions as $permission) {

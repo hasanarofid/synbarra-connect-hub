@@ -12,7 +12,9 @@ import {
   Layers,
   ChevronDown,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Building2,
+  Share2
 } from '@lucide/vue';
 
 const page = usePage();
@@ -23,10 +25,12 @@ const isSidebarCollapsed = ref(false);
 const isUserMenuOpen = ref(false);
 
 const navigation = computed(() => [
-  { name: 'Dashboard', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
-  ...(page.props.auth.can.pages ? [{ name: 'Pages & Sections', href: route('admin.pages.index'), icon: Layers, current: route().current('admin.pages.*') }] : []),
-  ...(page.props.auth.can.posts ? [{ name: 'Posts & Categories', href: route('admin.posts.index'), icon: FileText, current: route().current('admin.posts.*') }] : []),
-  ...(page.props.auth.can.settings ? [{ name: 'Web Settings', href: route('admin.settings.index'), icon: SettingsIcon, current: route().current('admin.settings.index') }] : []),
+  { name: 'Dashboard', group: 'Workspace', href: route('admin.dashboard'), icon: LayoutDashboard, current: route().current('admin.dashboard') },
+  ...(page.props.auth.can.brands ? [{ name: 'Brands', group: 'Workspace', href: route('admin.brands.index'), icon: Building2, current: route().current('admin.brands.*') }] : []),
+  ...(page.props.auth.can.socialAccounts ? [{ name: 'Social Accounts', group: 'Workspace', href: route('admin.social-accounts.index'), icon: Share2, current: route().current('admin.social-accounts.*') }] : []),
+  ...(page.props.auth.can.pages ? [{ name: 'Pages & Sections', group: 'Website & CMS', href: route('admin.pages.index'), icon: Layers, current: route().current('admin.pages.*') }] : []),
+  ...(page.props.auth.can.posts ? [{ name: 'Posts & Categories', group: 'Website & CMS', href: route('admin.posts.index'), icon: FileText, current: route().current('admin.posts.*') }] : []),
+  ...(page.props.auth.can.settings ? [{ name: 'Web Settings', group: 'Pengaturan', href: route('admin.settings.index'), icon: SettingsIcon, current: route().current('admin.settings.index') }] : []),
 ]);
 
 const logout = () => {
@@ -51,9 +55,9 @@ const logout = () => {
         'fixed top-0 bottom-0 left-0 z-50 w-64 bg-surface border-r border-line transition-all duration-300 ease-in-out flex flex-col justify-between'
       ]"
     >
-      <div>
+      <div class="min-h-0 flex flex-1 flex-col">
         <!-- Sidebar Header / Logo -->
-        <div :class="[isSidebarCollapsed ? 'lg:px-0 lg:justify-center' : 'px-5 justify-between', 'flex items-center h-16 border-b border-line']">
+        <div :class="[isSidebarCollapsed ? 'lg:px-0 lg:justify-center' : 'px-5 justify-between', 'flex shrink-0 items-center h-16 border-b border-line']">
           <Link :href="route('admin.dashboard')" class="flex items-center gap-3">
             <img src="/synbarra-icon.png" alt="Synbarra Content Hub" class="h-10 w-10 rounded-xl shrink-0" />
             <div :class="[isSidebarCollapsed ? 'lg:hidden' : 'block', 'transition-opacity duration-300']">
@@ -71,11 +75,10 @@ const logout = () => {
         </div>
 
         <!-- Navigation Links -->
-        <nav class="px-3 py-6 space-y-1.5 overflow-y-auto">
-          <p :class="isSidebarCollapsed ? 'lg:hidden' : ''" class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-muted">Workspace</p>
+        <nav class="flex-1 min-h-0 px-3 py-5 space-y-1 overflow-y-auto">
+          <template v-for="(item, index) in navigation" :key="item.name">
+          <p v-if="index === 0 || navigation[index - 1].group !== item.group" :class="[isSidebarCollapsed ? 'lg:hidden' : '', index ? 'pt-5' : '']" class="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{{ item.group }}</p>
           <Link 
-            v-for="item in navigation" 
-            :key="item.name" 
             :href="item.href"
             :class="[
               item.current 
@@ -98,11 +101,12 @@ const logout = () => {
             />
             <span :class="[isSidebarCollapsed ? 'lg:hidden' : 'block', 'whitespace-nowrap']">{{ item.name }}</span>
           </Link>
+          </template>
         </nav>
       </div>
 
       <!-- Sidebar Footer / Template Owner & Profile -->
-      <div :class="[isSidebarCollapsed ? 'lg:p-2' : 'p-4', 'border-t border-line bg-surface']">
+      <div :class="[isSidebarCollapsed ? 'lg:p-2' : 'p-4', 'shrink-0 border-t border-line bg-surface']">
         <!-- Template Owner & Collapse Toggle Row -->
         <div :class="[isSidebarCollapsed ? 'lg:px-0 lg:justify-center' : 'px-2 justify-between', 'mb-4 flex items-center text-xs text-muted font-semibold']">
           <div v-if="!isSidebarCollapsed" class="flex items-center gap-1">
@@ -146,7 +150,7 @@ const logout = () => {
     <div 
       :class="[
         isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64',
-        'flex flex-col min-h-screen transition-all duration-300 ease-in-out'
+        'flex flex-col min-h-screen w-full min-w-0 transition-all duration-300 ease-in-out'
       ]"
     >
       <!-- Top header bar (Sticky Glassmorphic) -->

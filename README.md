@@ -29,7 +29,10 @@ Template CMS Boilerplate ini dimiliki dan dikembangkan oleh:
 ```bash
 php artisan migrate
 php artisan db:seed --class=RoleAndPermissionSeeder
+php artisan db:seed --class=MarketingWorkspaceSeeder
 ```
+
+Seeder marketing hanya untuk bootstrap dua brand internal dan satu akun Instagram manual. Jangan jalankan rutin setelah brand dihapus atau slug diubah. Lihat [schema dan menu](docs/admin-menu-database.md) serta [persiapan API media sosial](docs/social-media-api-integration.md). Untuk instalasi baru setelah migration, assign `organization_id` saat provisioning user agar mendapat akses marketing.
 
 ### 2. Hubungkan Storage Link
 ```bash

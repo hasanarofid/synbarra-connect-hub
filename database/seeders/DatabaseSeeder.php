@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Seed Roles and Permissions
         $this->call(RoleAndPermissionSeeder::class);
+        $this->call(MarketingWorkspaceSeeder::class);
 
         // 3. Seed Settings
         $this->call(SettingSeeder::class);
