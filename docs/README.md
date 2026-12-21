@@ -16,3 +16,4 @@ Setiap checkpoint: validation, permission, migration additive bila diperlukan, P
 - [Phase 1.2 Content Studio](phase-1-2-content-studio.md)
 - [Social media API integration](social-media-api-integration.md)
 - [Panduan mendapatkan dan menyimpan API credential](api-credentials-setup.md)
+- [Panduan deploy & CI/CD connect-hub.synbarra.com](deploy-connect-hub.md)
